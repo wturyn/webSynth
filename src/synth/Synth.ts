@@ -89,11 +89,22 @@ export class Synth {
     this.emit({ type: 'paramChanged', id, param, value })
   }
 
-  connect(from: PortRef, to: PortRef, id?: string): CableState {
-    for (const cable of this.cableList) {
-      if (cable.to.module === to.module && cable.to.port === to.port) this.disconnect(cable.id)
+  cableAtInput(module: string, port: string): CableState | undefined {
+    for (const cable of this.cables.values()) {
+      if (cable.to.module === module && cable.to.port === port) return cable
     }
-    const cable: CableState = { id: id ?? this.nextCableId(), from: { ...from }, to: { ...to } }
+    return undefined
+  }
+
+  connect(from: PortRef, to: PortRef, options: { id?: string; color?: string } = {}): CableState {
+    const existing = this.cableAtInput(to.module, to.port)
+    if (existing) this.disconnect(existing.id)
+    const cable: CableState = {
+      id: options.id ?? this.nextCableId(),
+      from: { module: from.module, port: from.port },
+      to: { module: to.module, port: to.port },
+      color: options.color,
+    }
     this.cables.set(cable.id, cable)
     this.engine.connect(cable.id, cable.from, cable.to)
     this.emit({ type: 'cableAdded', cable })
@@ -139,7 +150,7 @@ export class Synth {
     return {
       version: 1,
       modules: this.moduleList.map((m) => ({ ...m, params: { ...m.params } })),
-      cables: this.cableList.map((c) => ({ id: c.id, from: { ...c.from }, to: { ...c.to } })),
+      cables: this.cableList.map((c) => ({ ...c, from: { ...c.from }, to: { ...c.to } })),
     }
   }
 

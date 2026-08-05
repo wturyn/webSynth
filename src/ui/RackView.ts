@@ -1,9 +1,11 @@
 import type { ModuleState } from '../patch/types'
 import { RACK_HP, RACK_ROWS } from '../synth/rackSize'
 import type { Synth, SynthEvent } from '../synth/Synth'
+import { CableLayer } from './CableLayer'
 import { showContextMenu } from './ContextMenu'
 import { HP_PX, ROW_PX } from './layout'
-import { ModulePanel } from './ModulePanel'
+import { ModulePanel, type PortDirection } from './ModulePanel'
+import { Patcher } from './Patcher'
 
 interface DragState {
   panel: ModulePanel
@@ -16,6 +18,7 @@ export class RackView {
   readonly element: HTMLDivElement
   private readonly synth: Synth
   private readonly panels = new Map<string, ModulePanel>()
+  private readonly cables: CableLayer
   private drag: DragState | null = null
 
   constructor(synth: Synth) {
@@ -34,12 +37,26 @@ export class RackView {
       this.element.append(rowElement)
     }
 
+    const resolveJack = (module: string, port: string, direction: PortDirection) => this.getJack(module, port, direction)
+    this.cables = new CableLayer(this.element, resolveJack, (id) => synth.disconnect(id))
+    this.element.append(this.cables.element)
+    new Patcher(this.element, synth, this.cables, resolveJack)
+
     this.element.addEventListener('pointermove', (e) => this.onDragMove(e))
     this.element.addEventListener('pointerup', (e) => this.onDragEnd(e))
     this.element.addEventListener('pointercancel', (e) => this.onDragEnd(e))
 
     for (const module of synth.moduleList) this.addPanel(module)
+    for (const cable of synth.cableList) this.cables.add(cable)
     synth.subscribe((event) => this.onSynthEvent(event))
+  }
+
+  refreshCables(): void {
+    this.cables.updateAll()
+  }
+
+  private getJack(module: string, port: string, direction: PortDirection): HTMLElement | undefined {
+    return this.panels.get(module)?.jacks.get(`${direction}:${port}`)
   }
 
   private onSynthEvent(event: SynthEvent): void {
@@ -53,12 +70,16 @@ export class RackView {
         break
       case 'moduleMoved':
         this.panels.get(event.module.id)?.setPosition(event.module.row, event.module.x)
+        this.cables.updateModule(event.module.id)
         break
       case 'paramChanged':
         this.panels.get(event.id)?.setParam(event.param, event.value)
         break
       case 'cableAdded':
+        this.cables.add(event.cable)
+        break
       case 'cableRemoved':
+        this.cables.remove(event.id)
         break
     }
   }
@@ -100,6 +121,7 @@ export class RackView {
     const top = Math.min(maxTop, Math.max(0, e.clientY - rack.top - drag.offsetY))
     drag.panel.element.style.left = `${left}px`
     drag.panel.element.style.top = `${top}px`
+    this.cables.updateModule(drag.panel.id)
   }
 
   private onDragEnd(e: PointerEvent): void {
@@ -118,5 +140,6 @@ export class RackView {
     const module = this.synth.getModule(panel.id)!
     if (slot) this.synth.moveModule(panel.id, slot)
     panel.setPosition(module.row, module.x)
+    this.cables.updateModule(panel.id)
   }
 }

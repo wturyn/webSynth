@@ -28,6 +28,8 @@ app.innerHTML = `
 
 const rackView = new RackView(synth)
 app.querySelector('.rack-scroll')!.append(rackView.element)
+rackView.refreshCables()
+document.fonts.ready.then(() => rackView.refreshCables())
 
 const power = app.querySelector<HTMLButtonElement>('.power')!
 power.addEventListener('click', async () => {

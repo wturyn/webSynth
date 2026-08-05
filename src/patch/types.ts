@@ -12,6 +12,7 @@ export interface CableState {
   id: string
   from: PortRef
   to: PortRef
+  color?: string
 }
 
 export interface Patch {
