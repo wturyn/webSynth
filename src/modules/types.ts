@@ -1,0 +1,26 @@
+export type ParamCurve = 'linear' | 'exp'
+
+export interface ParamSpec {
+  id: string
+  label: string
+  min: number
+  max: number
+  default: number
+  curve?: ParamCurve
+  steps?: number
+  unit?: string
+}
+
+export interface PortSpec {
+  id: string
+  label: string
+}
+
+export interface ModuleSpec {
+  kind: string
+  name: string
+  hp: number
+  params: ParamSpec[]
+  inputs: PortSpec[]
+  outputs: PortSpec[]
+}
