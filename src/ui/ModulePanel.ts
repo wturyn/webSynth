@@ -4,15 +4,18 @@ import type { ModuleState } from '../patch/types'
 import type { Synth } from '../synth/Synth'
 import { Knob } from './Knob'
 import { HP_PX, ROW_PX } from './layout'
+import { Switch } from './Switch'
 
 export type PortDirection = 'in' | 'out'
+
+const MAX_SWITCH_POSITIONS = 3
 
 export class ModulePanel {
   readonly element: HTMLDivElement
   readonly spec: ModuleSpec
   readonly id: string
   readonly jacks = new Map<string, HTMLDivElement>()
-  private readonly knobs = new Map<string, Knob>()
+  private readonly controls = new Map<string, Knob | Switch>()
 
   constructor(state: ModuleState, synth: Synth) {
     this.id = state.id
@@ -31,9 +34,12 @@ export class ModulePanel {
     const knobs = document.createElement('div')
     knobs.className = 'module-knobs'
     for (const param of this.spec.params) {
-      const knob = new Knob(param, state.params[param.id], (value) => synth.setParam(state.id, param.id, value))
-      this.knobs.set(param.id, knob)
-      knobs.append(knob.element)
+      const onChange = (value: number) => synth.setParam(state.id, param.id, value)
+      const value = state.params[param.id]
+      const isSwitch = param.steps !== undefined && param.steps <= MAX_SWITCH_POSITIONS
+      const control = isSwitch ? new Switch(param, value, onChange) : new Knob(param, value, onChange)
+      this.controls.set(param.id, control)
+      knobs.append(control.element)
     }
 
     const spacer = document.createElement('div')
@@ -53,7 +59,7 @@ export class ModulePanel {
   }
 
   setParam(param: string, value: number): void {
-    this.knobs.get(param)?.setValue(value)
+    this.controls.get(param)?.setValue(value)
   }
 
   private jackSection(direction: PortDirection, ports: PortSpec[]): HTMLDivElement {

@@ -6,6 +6,7 @@ const DRAG_SENSITIVITY = 0.005
 const FINE_SENSITIVITY = 0.0005
 const WHEEL_STEP = 0.02
 const FINE_WHEEL_STEP = 0.002
+const STEP_PX = 24
 
 export class Knob {
   readonly element: HTMLDivElement
@@ -60,7 +61,11 @@ export class Knob {
 
   private onPointerMove(e: PointerEvent, knob: HTMLDivElement): void {
     if (!knob.hasPointerCapture(e.pointerId)) return
-    const sensitivity = e.shiftKey ? FINE_SENSITIVITY : DRAG_SENSITIVITY
+    const sensitivity = this.spec.steps
+      ? Math.max(DRAG_SENSITIVITY, 1 / ((this.spec.steps - 1) * STEP_PX))
+      : e.shiftKey
+        ? FINE_SENSITIVITY
+        : DRAG_SENSITIVITY
     this.dragNormalized += (this.lastY - e.clientY) * sensitivity
     this.dragNormalized = Math.min(1, Math.max(0, this.dragNormalized))
     this.lastY = e.clientY

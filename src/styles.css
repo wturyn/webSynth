@@ -249,6 +249,44 @@ body,
   opacity: 1;
 }
 
+.switch-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.switch-readout {
+  font-size: 8px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #444;
+  white-space: nowrap;
+}
+
+.switch {
+  position: relative;
+  width: 14px;
+  height: 30px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #111, #333 50%, #111);
+  box-shadow: inset 0 1px 3px #000, 0 1px 0 #fff8;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.switch-lever {
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  height: 12px;
+  top: calc((100% - 12px) * var(--pos, 0));
+  border-radius: 2px;
+  background: linear-gradient(#f4f4f4, #a8a8a8);
+  box-shadow: 0 1px 2px #000a;
+  transition: top 80ms ease-out;
+}
+
 .module-jacks {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(34px, 1fr));

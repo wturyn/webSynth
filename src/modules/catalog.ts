@@ -68,9 +68,112 @@ export const midiCvSpec: ModuleSpec = {
   ],
 }
 
+export const vcfSpec: ModuleSpec = {
+  kind: 'vcf',
+  name: 'Ladder VCF',
+  hp: 10,
+  params: [
+    { id: 'cutoff', label: 'Cutoff', min: 20, max: 20000, default: 2000, curve: 'exp', unit: 'Hz' },
+    { id: 'resonance', label: 'Reso', min: 0, max: 1, default: 0.2 },
+    { id: 'drive', label: 'Drive', min: 0, max: 1, default: 0 },
+    { id: 'cvAmt', label: 'CV Amt', min: -1, max: 1, default: 0.5 },
+  ],
+  inputs: [
+    { id: 'in', label: 'In' },
+    { id: 'cv', label: 'CV' },
+    { id: 'voct', label: 'V/Oct' },
+  ],
+  outputs: [
+    { id: 'lp4', label: 'LP24' },
+    { id: 'lp2', label: 'LP12' },
+    { id: 'bp', label: 'BP' },
+    { id: 'hp', label: 'HP' },
+  ],
+}
+
+export const vcaSpec: ModuleSpec = {
+  kind: 'vca',
+  name: 'VCA',
+  hp: 6,
+  params: [
+    { id: 'level', label: 'Level', min: 0, max: 1, default: 0 },
+    { id: 'response', label: 'Resp', min: 0, max: 1, default: 0, steps: 2, labels: ['Lin', 'Exp'] },
+  ],
+  inputs: [
+    { id: 'in', label: 'In' },
+    { id: 'cv', label: 'CV' },
+  ],
+  outputs: [{ id: 'out', label: 'Out' }],
+}
+
+export const adsrSpec: ModuleSpec = {
+  kind: 'adsr',
+  name: 'ADSR',
+  hp: 8,
+  params: [
+    { id: 'attack', label: 'Attack', min: 0.001, max: 10, default: 0.01, curve: 'exp', unit: 's' },
+    { id: 'decay', label: 'Decay', min: 0.001, max: 10, default: 0.3, curve: 'exp', unit: 's' },
+    { id: 'sustain', label: 'Sustain', min: 0, max: 1, default: 0.6 },
+    { id: 'release', label: 'Release', min: 0.001, max: 10, default: 0.5, curve: 'exp', unit: 's' },
+  ],
+  inputs: [
+    { id: 'gate', label: 'Gate' },
+    { id: 'retrig', label: 'Retrig' },
+  ],
+  outputs: [
+    { id: 'env', label: 'Env' },
+    { id: 'inv', label: 'Inv' },
+  ],
+}
+
+export const lfoSpec: ModuleSpec = {
+  kind: 'lfo',
+  name: 'LFO',
+  hp: 6,
+  params: [
+    { id: 'rate', label: 'Rate', min: 0.01, max: 50, default: 2, curve: 'exp', unit: 'Hz' },
+    { id: 'polarity', label: 'Range', min: 0, max: 1, default: 0, steps: 2, labels: ['Bi', 'Uni'] },
+  ],
+  inputs: [
+    { id: 'rate', label: 'Rate' },
+    { id: 'reset', label: 'Reset' },
+  ],
+  outputs: [
+    { id: 'sine', label: 'Sin' },
+    { id: 'tri', label: 'Tri' },
+    { id: 'saw', label: 'Saw' },
+    { id: 'square', label: 'Sqr' },
+  ],
+}
+
+export const mixerSpec: ModuleSpec = {
+  kind: 'mixer',
+  name: 'Mixer',
+  hp: 8,
+  params: [
+    { id: 'level1', label: 'Ch 1', min: 0, max: 1, default: 0.8 },
+    { id: 'level2', label: 'Ch 2', min: 0, max: 1, default: 0.8 },
+    { id: 'level3', label: 'Ch 3', min: 0, max: 1, default: 0.8 },
+    { id: 'level4', label: 'Ch 4', min: 0, max: 1, default: 0.8 },
+    { id: 'master', label: 'Master', min: 0, max: 1, default: 0.8 },
+  ],
+  inputs: [
+    { id: 'in1', label: '1' },
+    { id: 'in2', label: '2' },
+    { id: 'in3', label: '3' },
+    { id: 'in4', label: '4' },
+  ],
+  outputs: [{ id: 'out', label: 'Out' }],
+}
+
 export const catalog: Record<string, ModuleSpec> = {
   [midiCvSpec.kind]: midiCvSpec,
   [vcoSpec.kind]: vcoSpec,
+  [vcfSpec.kind]: vcfSpec,
+  [vcaSpec.kind]: vcaSpec,
+  [adsrSpec.kind]: adsrSpec,
+  [lfoSpec.kind]: lfoSpec,
+  [mixerSpec.kind]: mixerSpec,
   [outputSpec.kind]: outputSpec,
 }
 

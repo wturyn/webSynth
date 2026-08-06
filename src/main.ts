@@ -11,9 +11,17 @@ const synth = new Synth(engine)
 
 const midiCv = synth.addModule('midicv', { row: 0, x: 0 })
 const vco = synth.addModule('vco', { row: 0, x: 8 })
-const out = synth.addModule('output', { row: 0, x: 18 })
+const vcf = synth.addModule('vcf', { row: 0, x: 18 }, { cutoff: 600, resonance: 0.35, cvAmt: 0.45 })
+const adsr = synth.addModule('adsr', { row: 0, x: 28 })
+const vca = synth.addModule('vca', { row: 0, x: 36 })
+const out = synth.addModule('output', { row: 0, x: 42 })
 synth.connect({ module: midiCv.id, port: 'pitch' }, { module: vco.id, port: 'voct' }, { color: '#3d8fe0' })
-synth.connect({ module: vco.id, port: 'saw' }, { module: out.id, port: 'left' }, { color: '#e8433a' })
+synth.connect({ module: midiCv.id, port: 'gate' }, { module: adsr.id, port: 'gate' }, { color: '#f2b632' })
+synth.connect({ module: vco.id, port: 'saw' }, { module: vcf.id, port: 'in' }, { color: '#e8433a' })
+synth.connect({ module: vcf.id, port: 'lp4' }, { module: vca.id, port: 'in' }, { color: '#e8433a' })
+synth.connect({ module: adsr.id, port: 'env' }, { module: vca.id, port: 'cv' }, { color: '#4cb85c' })
+synth.connect({ module: adsr.id, port: 'env' }, { module: vcf.id, port: 'cv' }, { color: '#4cb85c' })
+synth.connect({ module: vca.id, port: 'out' }, { module: out.id, port: 'left' }, { color: '#e9e6dc' })
 
 const app = document.querySelector<HTMLDivElement>('#app')!
 app.innerHTML = `
