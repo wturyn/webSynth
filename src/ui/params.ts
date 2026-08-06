@@ -20,6 +20,11 @@ export function fromNormalized(spec: ParamSpec, normalized: number): number {
 }
 
 export function formatValue(spec: ParamSpec, value: number): string {
+  if (spec.labels && spec.steps && spec.steps > 1) {
+    const index = Math.round(((value - spec.min) / (spec.max - spec.min)) * (spec.steps - 1))
+    const label = spec.labels[index]
+    if (label !== undefined) return label
+  }
   const range = Math.abs(spec.max - spec.min)
   const digits = spec.steps ? 0 : range >= 100 ? 0 : range >= 10 ? 1 : 2
   const text = value.toFixed(digits)

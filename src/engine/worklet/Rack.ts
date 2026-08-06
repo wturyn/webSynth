@@ -43,7 +43,15 @@ export class Rack {
         this.cables.clear()
         this.rebuild()
         break
+      case 'midi':
+        this.midi(msg.data)
+        break
     }
+  }
+
+  private midi(data: number[]): void {
+    const [status, data1 = 0, data2 = 0] = data
+    for (const module of this.moduleList) module.onMidi?.(status, data1, data2)
   }
 
   process(left: Float32Array, right: Float32Array): void {

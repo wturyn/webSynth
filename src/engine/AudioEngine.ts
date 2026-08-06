@@ -56,6 +56,10 @@ export class AudioEngine {
     this.send({ type: 'clear' })
   }
 
+  midi(data: number[]): void {
+    this.node?.port.postMessage({ type: 'midi', data } satisfies EngineMessage)
+  }
+
   private send(msg: EngineMessage): void {
     if (this.node) this.node.port.postMessage(msg)
     else this.pending.push(msg)

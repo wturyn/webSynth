@@ -10,3 +10,4 @@ export type EngineMessage =
   | { type: 'disconnect'; id: string }
   | { type: 'setParam'; module: string; param: string; value: number }
   | { type: 'clear' }
+  | { type: 'midi'; data: number[] }

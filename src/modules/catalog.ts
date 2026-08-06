@@ -38,7 +38,38 @@ export const outputSpec: ModuleSpec = {
   outputs: [],
 }
 
+export const midiCvSpec: ModuleSpec = {
+  kind: 'midicv',
+  name: 'MIDI-CV',
+  hp: 8,
+  params: [
+    {
+      id: 'channel',
+      label: 'Channel',
+      min: 0,
+      max: 16,
+      default: 0,
+      steps: 17,
+      labels: ['Omni', ...Array.from({ length: 16 }, (_, i) => `${i + 1}`)],
+    },
+    { id: 'bend', label: 'Bend', min: 0, max: 24, default: 2, steps: 25, unit: 'st' },
+    { id: 'glide', label: 'Glide', min: 0, max: 1, default: 0, unit: 's' },
+    { id: 'retrig', label: 'Mode', min: 0, max: 1, default: 1, steps: 2, labels: ['Legato', 'Retrig'] },
+  ],
+  inputs: [],
+  outputs: [
+    { id: 'pitch', label: 'V/Oct' },
+    { id: 'gate', label: 'Gate' },
+    { id: 'velocity', label: 'Vel' },
+    { id: 'trigger', label: 'Trig' },
+    { id: 'mod', label: 'Mod' },
+    { id: 'bend', label: 'Bend' },
+    { id: 'aftertouch', label: 'AT' },
+  ],
+}
+
 export const catalog: Record<string, ModuleSpec> = {
+  [midiCvSpec.kind]: midiCvSpec,
   [vcoSpec.kind]: vcoSpec,
   [outputSpec.kind]: outputSpec,
 }

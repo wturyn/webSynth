@@ -8,6 +8,7 @@ export interface ParamSpec {
   default: number
   curve?: ParamCurve
   steps?: number
+  labels?: string[]
   unit?: string
 }
 

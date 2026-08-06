@@ -30,5 +30,7 @@ export abstract class DspModule {
     return this.spec.outputs.findIndex((p) => p.id === id)
   }
 
+  onMidi?(status: number, data1: number, data2: number): void
+
   abstract process(): void
 }
