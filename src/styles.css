@@ -48,7 +48,13 @@ body,
   color: #ddd;
 }
 
+.patch-menu {
+  min-width: 140px;
+  text-align: left;
+}
+
 .power,
+.patch-menu,
 .add-module,
 .midi-input {
   padding: 6px 14px;
@@ -405,6 +411,17 @@ body,
   cursor: pointer;
 }
 
-.context-menu button:hover {
+.context-menu button:hover:not(:disabled) {
   background: #3a3a3d;
+}
+
+.context-menu button:disabled {
+  color: #666;
+  cursor: default;
+}
+
+.context-menu hr {
+  margin: 4px 2px;
+  border: 0;
+  border-top: 1px solid #3a3a3d;
 }

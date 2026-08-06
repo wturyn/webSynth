@@ -146,6 +146,20 @@ export class Synth {
     return null
   }
 
+  loadPatch(patch: Patch): void {
+    for (const module of this.moduleList) this.removeModule(module.id)
+    this.cableCounter = 0
+    for (const module of patch.modules) {
+      const hp = getSpec(module.kind).hp
+      const slot = this.canPlace(module, hp) ? { row: module.row, x: module.x } : this.findFreeSlot(hp)
+      if (slot) this.addModule(module.kind, slot, module.params, module.id)
+    }
+    for (const cable of patch.cables) {
+      if (!this.modules.has(cable.from.module) || !this.modules.has(cable.to.module)) continue
+      this.connect(cable.from, cable.to, { id: cable.id, color: cable.color })
+    }
+  }
+
   toPatch(): Patch {
     return {
       version: 1,
