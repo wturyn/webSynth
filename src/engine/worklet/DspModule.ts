@@ -32,5 +32,7 @@ export abstract class DspModule {
 
   onMidi?(status: number, data1: number, data2: number): void
 
+  takeDisplay?(): Float32Array | null
+
   abstract process(): void
 }

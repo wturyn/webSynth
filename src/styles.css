@@ -181,6 +181,15 @@ body,
   text-transform: uppercase;
 }
 
+.scope-display {
+  align-self: center;
+  margin-bottom: 12px;
+  border-radius: 3px;
+  box-shadow:
+    0 0 0 2px #222,
+    0 2px 0 1px #fff8;
+}
+
 .module-knobs {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));

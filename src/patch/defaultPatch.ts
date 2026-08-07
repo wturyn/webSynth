@@ -9,6 +9,7 @@ export const defaultPatch: Patch = {
     { id: 'adsr1', kind: 'adsr', row: 0, x: 28, params: {} },
     { id: 'vca1', kind: 'vca', row: 0, x: 36, params: {} },
     { id: 'output1', kind: 'output', row: 0, x: 42, params: {} },
+    { id: 'scope1', kind: 'scope', row: 0, x: 48, params: {} },
   ],
   cables: [
     { id: 'cable1', from: { module: 'midicv1', port: 'pitch' }, to: { module: 'vco1', port: 'voct' }, color: '#3d8fe0' },
@@ -18,6 +19,8 @@ export const defaultPatch: Patch = {
     { id: 'cable5', from: { module: 'adsr1', port: 'env' }, to: { module: 'vca1', port: 'cv' }, color: '#4cb85c' },
     { id: 'cable6', from: { module: 'adsr1', port: 'env' }, to: { module: 'vcf1', port: 'cv' }, color: '#4cb85c' },
     { id: 'cable7', from: { module: 'vca1', port: 'out' }, to: { module: 'output1', port: 'left' }, color: '#e9e6dc' },
+    { id: 'cable8', from: { module: 'vca1', port: 'out' }, to: { module: 'scope1', port: 'in1' }, color: '#a05ed8' },
+    { id: 'cable9', from: { module: 'adsr1', port: 'env' }, to: { module: 'scope1', port: 'in2' }, color: '#a05ed8' },
   ],
 }
 

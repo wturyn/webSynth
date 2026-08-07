@@ -11,3 +11,5 @@ export type EngineMessage =
   | { type: 'setParam'; module: string; param: string; value: number }
   | { type: 'clear' }
   | { type: 'midi'; data: number[] }
+
+export type EngineEvent = { type: 'display'; module: string; data: Float32Array }

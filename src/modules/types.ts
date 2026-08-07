@@ -21,6 +21,7 @@ export interface ModuleSpec {
   kind: string
   name: string
   hp: number
+  display?: 'scope'
   params: ParamSpec[]
   inputs: PortSpec[]
   outputs: PortSpec[]

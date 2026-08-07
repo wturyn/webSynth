@@ -55,6 +55,10 @@ export class RackView {
     this.cables.updateAll()
   }
 
+  updateDisplay(module: string, data: Float32Array): void {
+    this.panels.get(module)?.setDisplay(data)
+  }
+
   private getJack(module: string, port: string, direction: PortDirection): HTMLElement | undefined {
     return this.panels.get(module)?.jacks.get(`${direction}:${port}`)
   }

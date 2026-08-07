@@ -4,11 +4,14 @@ import type { ModuleState } from '../patch/types'
 import type { Synth } from '../synth/Synth'
 import { Knob } from './Knob'
 import { HP_PX, ROW_PX } from './layout'
+import { ScopeDisplay } from './ScopeDisplay'
 import { Switch } from './Switch'
 
 export type PortDirection = 'in' | 'out'
 
 const MAX_SWITCH_POSITIONS = 3
+const SCOPE_MARGIN_PX = 14
+const SCOPE_HEIGHT_PX = 120
 
 export class ModulePanel {
   readonly element: HTMLDivElement
@@ -16,10 +19,13 @@ export class ModulePanel {
   readonly id: string
   readonly jacks = new Map<string, HTMLDivElement>()
   private readonly controls = new Map<string, Knob | Switch>()
+  private readonly values: Record<string, number>
+  private scope: ScopeDisplay | null = null
 
   constructor(state: ModuleState, synth: Synth) {
     this.id = state.id
     this.spec = getSpec(state.kind)
+    this.values = { ...state.params }
 
     this.element = document.createElement('div')
     this.element.className = `module module-${state.kind}`
@@ -45,7 +51,12 @@ export class ModulePanel {
     const spacer = document.createElement('div')
     spacer.className = 'module-spacer'
 
-    this.element.append(this.screws('top'), title, knobs, spacer)
+    this.element.append(this.screws('top'), title)
+    if (this.spec.display === 'scope') {
+      this.scope = new ScopeDisplay(this.spec.hp * HP_PX - SCOPE_MARGIN_PX, SCOPE_HEIGHT_PX)
+      this.element.append(this.scope.element)
+    }
+    this.element.append(knobs, spacer)
     if (this.spec.inputs.length) this.element.append(this.jackSection('in', this.spec.inputs))
     if (this.spec.outputs.length) this.element.append(this.jackSection('out', this.spec.outputs))
     this.element.append(this.screws('bottom'))
@@ -59,7 +70,12 @@ export class ModulePanel {
   }
 
   setParam(param: string, value: number): void {
+    this.values[param] = value
     this.controls.get(param)?.setValue(value)
+  }
+
+  setDisplay(data: Float32Array): void {
+    this.scope?.draw(data, this.values.scale ?? 10)
   }
 
   private jackSection(direction: PortDirection, ports: PortSpec[]): HTMLDivElement {

@@ -16,6 +16,7 @@ export class Rack {
   private readonly cables = new Map<string, Cable>()
   private moduleList: DspModule[] = []
   private cableList: Cable[] = []
+  private displayModules: [string, DspModule][] = []
 
   constructor(sampleRate: number) {
     this.sampleRate = sampleRate
@@ -140,8 +141,16 @@ export class Rack {
     if (index >= 0) module.params[index] = value
   }
 
+  collectDisplays(send: (module: string, data: Float32Array) => void): void {
+    for (const [id, module] of this.displayModules) {
+      const data = module.takeDisplay!()
+      if (data) send(id, data)
+    }
+  }
+
   private rebuild(): void {
     this.moduleList = [...this.modules.values()]
     this.cableList = [...this.cables.values()]
+    this.displayModules = [...this.modules.entries()].filter(([, module]) => module.takeDisplay !== undefined)
   }
 }

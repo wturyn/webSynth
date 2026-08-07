@@ -38,6 +38,7 @@ app.querySelector('.patch-menu-slot')!.replaceWith(new PatchMenu(patches).elemen
 const rackView = new RackView(synth)
 app.querySelector('.rack-scroll')!.append(rackView.element)
 rackView.refreshCables()
+engine.onDisplay = (module, data) => rackView.updateDisplay(module, data)
 document.fonts.ready.then(() => rackView.refreshCables())
 
 const power = app.querySelector<HTMLButtonElement>('.power')!

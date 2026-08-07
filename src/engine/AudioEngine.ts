@@ -1,10 +1,11 @@
 import processorUrl from './worklet/processor.ts?worker&url'
-import type { EngineMessage, PortRef } from './protocol'
+import type { EngineEvent, EngineMessage, PortRef } from './protocol'
 
 export class AudioEngine {
   private context: AudioContext | null = null
   private node: AudioWorkletNode | null = null
   private pending: EngineMessage[] = []
+  onDisplay: ((module: string, data: Float32Array) => void) | null = null
 
   get running(): boolean {
     return this.context?.state === 'running'
@@ -20,6 +21,9 @@ export class AudioEngine {
         outputChannelCount: [2],
       })
       node.connect(context.destination)
+      node.port.onmessage = (event: MessageEvent<EngineEvent>) => {
+        if (event.data.type === 'display') this.onDisplay?.(event.data.module, event.data.data)
+      }
       this.context = context
       this.node = node
       for (const msg of this.pending) node.port.postMessage(msg)

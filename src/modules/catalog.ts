@@ -166,6 +166,83 @@ export const mixerSpec: ModuleSpec = {
   outputs: [{ id: 'out', label: 'Out' }],
 }
 
+export const SCOPE_POINTS = 256
+
+export const scopeSpec: ModuleSpec = {
+  kind: 'scope',
+  name: 'Scope',
+  hp: 12,
+  display: 'scope',
+  params: [
+    { id: 'time', label: 'Time', min: 10, max: 1000, default: 50, curve: 'exp', unit: 'ms' },
+    { id: 'scale', label: 'Scale', min: 1, max: 20, default: 10, curve: 'exp', unit: 'V' },
+    { id: 'mode', label: 'Mode', min: 0, max: 1, default: 1, steps: 2, labels: ['Free', 'Trig'] },
+  ],
+  inputs: [
+    { id: 'in1', label: 'In 1' },
+    { id: 'in2', label: 'In 2' },
+  ],
+  outputs: [],
+}
+
+export const noiseSpec: ModuleSpec = {
+  kind: 'noise',
+  name: 'Noise',
+  hp: 6,
+  params: [],
+  inputs: [],
+  outputs: [
+    { id: 'white', label: 'White' },
+    { id: 'pink', label: 'Pink' },
+    { id: 'red', label: 'Red' },
+  ],
+}
+
+export const sampleHoldSpec: ModuleSpec = {
+  kind: 'sh',
+  name: 'S&H',
+  hp: 6,
+  params: [{ id: 'slew', label: 'Slew', min: 0, max: 1, default: 0, unit: 's' }],
+  inputs: [
+    { id: 'in', label: 'In' },
+    { id: 'trig', label: 'Trig' },
+  ],
+  outputs: [{ id: 'out', label: 'Out' }],
+}
+
+export const attenuverterSpec: ModuleSpec = {
+  kind: 'atten',
+  name: 'Atten',
+  hp: 6,
+  params: [
+    { id: 'amount1', label: 'Amt 1', min: -1, max: 1, default: 1 },
+    { id: 'offset1', label: 'Off 1', min: -10, max: 10, default: 0, unit: 'V' },
+    { id: 'amount2', label: 'Amt 2', min: -1, max: 1, default: 1 },
+    { id: 'offset2', label: 'Off 2', min: -10, max: 10, default: 0, unit: 'V' },
+  ],
+  inputs: [
+    { id: 'in1', label: 'In 1' },
+    { id: 'in2', label: 'In 2' },
+  ],
+  outputs: [
+    { id: 'out1', label: 'Out 1' },
+    { id: 'out2', label: 'Out 2' },
+  ],
+}
+
+export const multSpec: ModuleSpec = {
+  kind: 'mult',
+  name: 'Mult',
+  hp: 4,
+  params: [],
+  inputs: [{ id: 'in', label: 'In' }],
+  outputs: [
+    { id: 'out1', label: '1' },
+    { id: 'out2', label: '2' },
+    { id: 'out3', label: '3' },
+  ],
+}
+
 export const catalog: Record<string, ModuleSpec> = {
   [midiCvSpec.kind]: midiCvSpec,
   [vcoSpec.kind]: vcoSpec,
@@ -174,6 +251,11 @@ export const catalog: Record<string, ModuleSpec> = {
   [adsrSpec.kind]: adsrSpec,
   [lfoSpec.kind]: lfoSpec,
   [mixerSpec.kind]: mixerSpec,
+  [noiseSpec.kind]: noiseSpec,
+  [sampleHoldSpec.kind]: sampleHoldSpec,
+  [attenuverterSpec.kind]: attenuverterSpec,
+  [multSpec.kind]: multSpec,
+  [scopeSpec.kind]: scopeSpec,
   [outputSpec.kind]: outputSpec,
 }
 
