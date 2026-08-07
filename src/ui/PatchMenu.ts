@@ -1,4 +1,5 @@
 import type { PatchManager } from '../patch/PatchManager'
+import { presets } from '../patch/presets'
 import { showContextMenu, type MenuEntry } from './ContextMenu'
 
 export class PatchMenu {
@@ -41,12 +42,18 @@ export class PatchMenu {
     const names = manager.savedNames
     const entries: MenuEntry[] = [
       { label: 'New empty patch', action: () => this.confirmDiscard() && manager.newEmpty() },
-      { label: 'Load default patch', action: () => this.confirmDiscard() && manager.loadDefault() },
+      'separator',
+      { heading: 'Built-in patches' },
+      ...presets.map((preset) => ({
+        label: preset.name,
+        title: preset.description,
+        action: () => this.confirmDiscard() && manager.loadPreset(preset),
+      })),
     ]
     if (names.length) {
-      entries.push('separator')
+      entries.push('separator', { heading: 'My patches' })
       for (const name of names) {
-        entries.push({ label: `Open “${name}”`, action: () => this.confirmDiscard() && manager.open(name) })
+        entries.push({ label: name, action: () => this.confirmDiscard() && manager.open(name) })
       }
     }
     entries.push(

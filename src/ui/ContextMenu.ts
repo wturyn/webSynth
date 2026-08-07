@@ -2,9 +2,14 @@ export interface MenuItem {
   label: string
   action: () => void
   disabled?: boolean
+  title?: string
 }
 
-export type MenuEntry = MenuItem | 'separator'
+export interface MenuHeading {
+  heading: string
+}
+
+export type MenuEntry = MenuItem | MenuHeading | 'separator'
 
 let current: HTMLDivElement | null = null
 
@@ -32,9 +37,17 @@ export function showContextMenu(x: number, y: number, entries: MenuEntry[]): voi
       menu.append(document.createElement('hr'))
       continue
     }
+    if ('heading' in entry) {
+      const heading = document.createElement('div')
+      heading.className = 'context-menu-heading'
+      heading.textContent = entry.heading
+      menu.append(heading)
+      continue
+    }
     const button = document.createElement('button')
     button.type = 'button'
     button.textContent = entry.label
+    if (entry.title) button.title = entry.title
     button.disabled = entry.disabled === true
     button.addEventListener('click', () => {
       close()

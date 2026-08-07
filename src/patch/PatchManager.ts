@@ -1,6 +1,7 @@
 import type { Synth } from '../synth/Synth'
 import { defaultPatch, emptyPatch } from './defaultPatch'
 import { parsePatch } from './parsePatch'
+import type { Preset } from './presets'
 import * as storage from './storage'
 import type { Patch } from './types'
 
@@ -49,6 +50,10 @@ export class PatchManager {
 
   loadDefault(): void {
     this.apply(defaultPatch, null, false)
+  }
+
+  loadPreset(preset: Preset): void {
+    this.apply(preset.patch, preset.name, false)
   }
 
   open(name: string): boolean {
