@@ -6,6 +6,8 @@ There's no backend. It's plain TypeScript and the Web Audio API. All the sound i
 
 It's built for Chrome. Other browsers may work, but Web MIDI support is patchy outside Chromium.
 
+**Try it here: https://wturyn.github.io/webSynth/**
+
 ## Running it
 
 ```
